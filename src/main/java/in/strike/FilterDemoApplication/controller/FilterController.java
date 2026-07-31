@@ -18,8 +18,9 @@ public class FilterController {
 
     @PostMapping
     public ResponseEntity<String> createStudennt(){
-        System.out.println("Hello fromm controller");
+        System.out.println("Hello entering in  controller");
         String message=filterService.create();
+        System.out.println("Hello exiting from controller");
         return ResponseEntity.ok(message);
     }
     

@@ -17,21 +17,21 @@ import jakarta.servlet.http.HttpServletResponse;
 public class LoggingFilter implements Filter {
 
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException{
-        // System.out.println("Request entered filter");
+        System.out.println("Request entered logging filter");
 
-        HttpServletRequest httpServletRequest= (HttpServletRequest)request;
-        HttpServletResponse httpServletResponse=(HttpServletResponse)response;
-        System.out.println(httpServletRequest.getRequestURL());
-        System.out.println(httpServletRequest.getLocalAddr());
-        System.out.println(httpServletRequest.getLocalName());
-        System.out.println(httpServletRequest.getLocalPort());
-        System.out.println(httpServletRequest.getMethod());
-        System.out.println(httpServletResponse.isCommitted());
+        // HttpServletRequest httpServletRequest= (HttpServletRequest)request;
+        // HttpServletResponse httpServletResponse=(HttpServletResponse)response;
+        // System.out.println(httpServletRequest.getRequestURL());
+        // System.out.println(httpServletRequest.getLocalAddr());
+        // System.out.println(httpServletRequest.getLocalName());
+        // System.out.println(httpServletRequest.getLocalPort());
+        // System.out.println(httpServletRequest.getMethod());
+        // System.out.println(httpServletResponse.isCommitted());
 
         chain.doFilter(request, response);
-        System.out.println(httpServletResponse.isCommitted());
+        // System.out.println(httpServletResponse.isCommitted());
 
-        // System.out.println("Response exiting filter");
+        System.out.println("Response exiting logging filter");
     
     }
 
