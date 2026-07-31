@@ -28,10 +28,20 @@ public class LoggingFilter implements Filter {
        String requestId=UUID.randomUUID().toString();
        httpServletResponse.setHeader("X-Request-Id",requestId );
 
+       System.out.println(httpServletRequest.getProtocol() +" "+ httpServletRequest.getRemoteHost()+" "+httpServletRequest.getRemoteUser());
+
+
+       long starttime=System.currentTimeMillis();
+
         chain.doFilter(request, response);
         // System.out.println(httpServletResponse.isCommitted());
 
         System.out.println("Response exiting logging filter");
+
+        long responsetime= System.currentTimeMillis()-starttime;
+
+        System.out.println("Response Time : "+ responsetime);
+
     
     }
 
