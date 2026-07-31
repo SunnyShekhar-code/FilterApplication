@@ -14,6 +14,10 @@ public class FilterService {
         System.out.println(student.getName());
         System.out.println(student.getEmail());
 
+        try{
+            Thread.sleep(2000);
+        }catch(Exception e){}
+
         // throw new RuntimeErrorException(new InternalError("Some went wrong in service class"));
         return "Wow!! Student Created";
     }
