@@ -33,15 +33,19 @@ public class LoggingFilter implements Filter {
 
        long starttime=System.currentTimeMillis();
 
+       try{
         chain.doFilter(request, response);
-        // System.out.println(httpServletResponse.isCommitted());
-
+       }finally{
         System.out.println("Response exiting logging filter");
 
         long responsetime= System.currentTimeMillis()-starttime;
 
         System.out.println("Response Time : "+ responsetime);
 
+
+       }
+
+        
     
     }
 
