@@ -2,6 +2,7 @@ package in.strike.FilterDemoApplication.service;
 
 import java.io.IOException;
 
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import jakarta.servlet.Filter;
@@ -12,12 +13,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @Component
+@Order(1)
 public class AuthenticationFilter implements Filter{
 
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain var3) throws IOException{
 
         HttpServletRequest httpServletRequest=(HttpServletRequest)request;
         HttpServletResponse httpServletResponse=(HttpServletResponse)response;
+
+        System.out.println("Authorisation filter called");
 
 
         String token=httpServletRequest.getHeader("token");
