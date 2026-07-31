@@ -2,6 +2,7 @@ package in.strike.FilterDemoApplication.filter;
 
 import java.io.IOException;
 import java.net.http.HttpRequest;
+import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
@@ -13,20 +14,19 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// @Component
+@Component
 public class LoggingFilter implements Filter {
 
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException{
         System.out.println("Request entered logging filter");
 
-        // HttpServletRequest httpServletRequest= (HttpServletRequest)request;
-        // HttpServletResponse httpServletResponse=(HttpServletResponse)response;
-        // System.out.println(httpServletRequest.getRequestURL());
-        // System.out.println(httpServletRequest.getLocalAddr());
-        // System.out.println(httpServletRequest.getLocalName());
-        // System.out.println(httpServletRequest.getLocalPort());
-        // System.out.println(httpServletRequest.getMethod());
-        // System.out.println(httpServletResponse.isCommitted());
+        HttpServletRequest httpServletRequest= (HttpServletRequest)request;
+        HttpServletResponse httpServletResponse=(HttpServletResponse)response;
+        
+        System.out.println(httpServletRequest.getMethod()+" "+httpServletRequest.getRequestURI());
+
+       String requestId=UUID.randomUUID().toString();
+       httpServletResponse.setHeader("X-Request-Id",requestId );
 
         chain.doFilter(request, response);
         // System.out.println(httpServletResponse.isCommitted());
