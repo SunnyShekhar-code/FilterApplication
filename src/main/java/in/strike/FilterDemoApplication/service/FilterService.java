@@ -4,11 +4,15 @@ import javax.management.RuntimeErrorException;
 
 import org.springframework.stereotype.Service;
 
+import in.strike.FilterDemoApplication.Student;
+
 @Service
 public class FilterService {
 
-    public String create(){
+    public String create(Student student){
         System.out.println("Hello from Service class");
+        System.out.println(student.getName());
+        System.out.println(student.getEmail());
 
         // throw new RuntimeErrorException(new InternalError("Some went wrong in service class"));
         return "Wow!! Student Created";
