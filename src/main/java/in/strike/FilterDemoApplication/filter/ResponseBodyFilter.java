@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import tools.jackson.core.util.BufferRecycler;
 
-@Component
+// @Component
 public class ResponseBodyFilter implements Filter{
 
     public void doFilter(ServletRequest request,ServletResponse response,FilterChain filterChain)throws IOException,ServletException{

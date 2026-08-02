@@ -1,5 +1,50 @@
 package in.strike.FilterDemoApplication.filter;
 
-public class RequestFilter {
+import java.io.BufferedReader;
+import java.io.IOException;
+
+
+import org.springframework.stereotype.Component;
+
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+
+
+@Component
+public class RequestFilter implements Filter{
+
+    public void doFilter(ServletRequest request,ServletResponse response,FilterChain filterChain)throws IOException,ServletException{
+
+        HttpServletRequest httpRequest=(HttpServletRequest)request;
+        HttpServletResponse httpResponse=(HttpServletResponse)response;
+
+
+        HttpServletRequestWrapper wrappedRequest=new HttpServletRequestWrapper(httpRequest);
+
+        
+
+
+        BufferedReader reader= httpRequest.getReader();
+        StringBuilder body= new StringBuilder();
+        String line=reader.readLine();
+        while(line!=null){
+            body.append(line);
+            line=reader.readLine();
+        }
+
+        System.out.println(body);
+
+        filterChain.doFilter(httpRequest, httpResponse);
+
+
+
+    }
+
     
 }
