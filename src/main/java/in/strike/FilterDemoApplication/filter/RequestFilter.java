@@ -27,10 +27,12 @@ public class RequestFilter implements Filter{
 
         HttpServletRequestWrapper wrappedRequest=new HttpServletRequestWrapper(httpRequest);
 
-        
+        // byte[] originalRequestByte=wrappedRequest.getInputStream();
 
 
-        BufferedReader reader= httpRequest.getReader();
+
+
+        BufferedReader reader= wrappedRequest.getReader();
         StringBuilder body= new StringBuilder();
         String line=reader.readLine();
         while(line!=null){
@@ -40,7 +42,9 @@ public class RequestFilter implements Filter{
 
         System.out.println(body);
 
-        filterChain.doFilter(httpRequest, httpResponse);
+        
+
+        filterChain.doFilter(wrappedRequest, httpResponse);
 
 
 
