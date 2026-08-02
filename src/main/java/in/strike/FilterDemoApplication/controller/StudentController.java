@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import in.strike.FilterDemoApplication.dto.ResponseDto;
 import in.strike.FilterDemoApplication.model.Student;
 import in.strike.FilterDemoApplication.service.StudentService;
 
@@ -19,8 +20,9 @@ public class StudentController {
     }
 
     @PostMapping
-    public String createStudent(@RequestBody Student student){
-        return studentService.registerStudent(student);
+    public ResponseEntity<ResponseDto> createStudent(@RequestBody Student student){
+        ResponseDto response= studentService.registerStudent(student);
+        return ResponseEntity.ok(response);
     }
 
 

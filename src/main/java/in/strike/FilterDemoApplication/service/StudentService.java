@@ -2,15 +2,18 @@ package in.strike.FilterDemoApplication.service;
 
 import org.springframework.stereotype.Component;
 
+import in.strike.FilterDemoApplication.dto.ResponseDto;
 import in.strike.FilterDemoApplication.model.Student;
 
 @Component
 public class StudentService {
 
-    public String registerStudent(Student student){
-        System.out.println(student.getName());
-        System.out.println(student.getEmail());
-        return "Student record created";
+    public ResponseDto registerStudent(Student student){
+
+        ResponseDto response= new ResponseDto();
+        response.setName(student.getName());
+        response.setEmail(student.getEmail());
+        return response;
     }
     
 }
